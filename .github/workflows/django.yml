@@ -149,12 +149,12 @@ jobs:
 
     - name: flake8
       run: |
-        flake8 --count --show-source --statistics --max-line-length=120 django_admin_geomap
+        flake8 --count --show-source --statistics --max-line-length=120 django_admin_filters
         flake8 --count --show-source --statistics --max-line-length=120 tests/test
 
     - name: pylint
       run: |
-        python -m pylint django_admin_geomap
+        python -m pylint django_admin_filters
         python -m pylint tests/test
 
     - name: pytest
@@ -162,4 +162,4 @@ jobs:
         python manage.py collectstatic --noinput --settings example.settings
         python manage.py makemigrations --settings example.settings example
         python manage.py migrate --settings example.settings
-        pytest -c pytest6.ini --cov=django_admin_geomap --cov-report xml --cov-report term:skip-covered --durations=5 tests
+        pytest -c pytest6.ini --cov=django_admin_filters --cov-report xml --cov-report term:skip-covered --durations=5 tests
